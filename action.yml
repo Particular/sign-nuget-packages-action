@@ -35,3 +35,6 @@ runs:
           --azure-key-vault-certificate ${{ inputs.certificate-name }}
 
         }
+    - name: Verify NuGet Package Signatures
+      run: Get-ChildItem -Path nugets -Filter *.nupkg | ForEach-Object {dotnet nuget verify $_.FullName}
+      shell: pwsh
