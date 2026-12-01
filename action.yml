@@ -1,5 +1,5 @@
-name: Sign NuGet packages
-description: 'Signs NuGet packages with the Particular key.'
+name: Sign NuGet Packages
+description: 'Signs NuGet packages with the Particular key'
 inputs:
   client-id:
     description: 'Part of the Azure Key Vault credentials required for package signing'
@@ -35,3 +35,6 @@ runs:
           --azure-key-vault-certificate ${{ inputs.certificate-name }}
 
         }
+    - name: Verify NuGet Package Signatures
+      run: Get-ChildItem -Path nugets -Filter *.nupkg | ForEach-Object {dotnet nuget verify $_.FullName}
+      shell: pwsh
