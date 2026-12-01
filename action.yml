@@ -1,5 +1,5 @@
-name: Sign NuGet packages
-description: 'Signs NuGet packages with the Particular key.'
+name: Sign NuGet Packages
+description: 'Signs NuGet packages with the Particular key'
 inputs:
   client-id:
     description: 'Part of the Azure Key Vault credentials required for package signing'
